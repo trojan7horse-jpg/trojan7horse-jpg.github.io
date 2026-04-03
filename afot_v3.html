@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afot Enterprise - Building Infrastructure. Powering Industries.</title>
+    
+    <style>
+        /* CSS Reset & Base Styles (unchanged) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0f3460;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e67e22;
+        }
+
+        :root {
+            --primary-blue: #0f3460;
+            --primary-blue-dark: #0a2342;
+            --charcoal: #2c3e50;
+            --accent-orange: #e67e22;
+            --accent-orange-dark: #d35400;
+            --light-gray: #ecf0f1;
+            --text-gray: #7f8c8d;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 6rem;
+            height: 4px;
+            background: var(--accent-orange);
+            margin: 0 auto 2rem;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: #4a5568;
+            text-align: center;
+            max-width: 48rem;
+            margin: 0 auto 4rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 1.25rem 0;
+        }
+
+        .navbar.scrolled {
+            background: var(--primary-blue);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .navbar-logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--accent-orange);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            overflow: hidden;
+        }
+        
+        .navbar-logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .navbar-logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .navbar-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-link:hover {
+            color: var(--accent-orange);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.75rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 52, 96, 0.95), rgba(15, 52, 96, 0.85), rgba(44, 62, 80, 0.75));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll-indicator {
+            width: 1.5rem;
+            height: 2.5rem;
+            border: 2px solid white;
+            border-radius: 1.25rem;
+            display: flex;
+            justify-content: center;
+            padding-top: 0.5rem;
+        }
+
+        .hero-scroll-dot {
+            width: 0.25rem;
+            height: 0.75rem;
+            background: white;
+            border-radius: 0.125rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 4rem;
+            height: 4rem;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .service-image-container {
+            position: relative;
+            height: 16rem;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.1);
+        }
+
+        .service-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 52, 96, 0.8), transparent);
+        }
+
+        .service-image-content {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+        }
+
+        .service-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-size: 1.75rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .service-body {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .service-description {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .service-link {
+            color: var(--accent-orange);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .service-link:hover {
+            color: var(--accent-orange-dark);
+        }
+
+        /* Gallery Thumbnails */
+        .service-thumbnails {
+            display: flex;
+            gap: 0.6rem;
+            padding: 0.75rem 1rem 1rem 1rem;
+            background: white;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .thumb-img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .thumb-img:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-orange);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        /* Modal Lightbox */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.94);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            position: relative;
+            max-width: 85vw;
+            max-height: 85vh;
+            text-align: center;
+        }
+        .modal-image {
+            max-width: 85vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.5);
+        }
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: -20px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: 300;
+            transition: 0.2s;
+        }
+        .modal-close:hover {
+            color: var(--accent-orange);
+        }
+        .modal-prev, .modal-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            transition: all 0.2s;
+        }
+        .modal-prev:hover, .modal-next:hover {
+            background: var(--accent-orange);
+        }
+        .modal-prev { left: 20px; }
+        .modal-next { right: 20px; }
+        .modal-counter {
+            position: absolute;
+            bottom: -45px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            background: rgba(0,0,0,0.5);
+            width: fit-content;
+            margin: 0 auto;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            position: relative;
+            height: 20rem;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0f3460, rgba(15, 52, 96, 0.6), transparent);
+            opacity: 0.9;
+        }
+        .project-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            color: white;
+        }
+        .project-category {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+        }
+        .project-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            background: var(--primary-blue);
+            color: white;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .feature-description {
+            color: #d0d0d0;
+            line-height: 1.6;
+        }
+
+        /* Trusted by (Clients) */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+        .client-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .client-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+        .client-logo {
+            width: 5rem;
+            height: 5rem;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            transition: background 0.3s ease;
+        }
+        .client-card:hover .client-logo {
+            background: var(--accent-orange);
+        }
+        .client-name {
+            font-size: 0.75rem;
+            text-align: center;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--charcoal);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .cta-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .cta-description {
+            font-size: 1.25rem;
+            color: #d0d0d0;
+            margin-bottom: 2rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-info-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+        .contact-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .contact-details h4 {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+        .contact-details p {
+            color: var(--text-gray);
+        }
+        .map-placeholder {
+            margin-top: 2rem;
+            height: 16rem;
+            background: #e0e0e0;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--text-gray);
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        .form-input, .form-textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid #d0d0d0;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+        .footer-description {
+            color: #d0d0d0;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+        .social-link:hover {
+            background: var(--accent-orange);
+        }
+        .footer-list {
+            list-style: none;
+        }
+        .footer-list li {
+            margin-bottom: 0.75rem;
+        }
+        .footer-list a {
+            color: #d0d0d0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-list a:hover {
+            color: var(--accent-orange);
+        }
+        .footer-contact-info {
+            color: #d0d0d0;
+        }
+        .footer-contact-label {
+            font-size: 0.875rem;
+            color: #a0a0a0;
+            margin-bottom: 0.25rem;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-copyright {
+            color: #a0a0a0;
+            font-size: 0.875rem;
+        }
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+        }
+        .footer-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        .fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.125rem; }
+            .section-title { font-size: 2rem; }
+            .cta-title { font-size: 2rem; }
+            .thumb-img { width: 50px; height: 50px; }
+            .modal-prev, .modal-next { font-size: 1.8rem; padding: 0.4rem 0.8rem; }
+            .modal-close { top: -30px; right: 0px; font-size: 2.2rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="#" class="navbar-logo">
+                    <div class="navbar-logo-icon"><img src="https://afotenterprise.com/wp-content/uploads/2024/02/WhatsApp-Image-2024-02-12-at-9.39.00-PM-300x300.jpeg" alt="Afot Enterprise Logo"></div>
+                    <span class="navbar-logo-text">Afot Enterprise</span>
+                </a>
+                <ul class="navbar-menu" id="navMenu">
+                    <li><a href="#about" class="navbar-link">About</a></li>
+                    <li><a href="#services" class="navbar-link">Services</a></li>
+                    <li><a href="#projects" class="navbar-link">Projects</a></li>
+                    <li><a href="#why-choose-us" class="navbar-link">Why Us</a></li>
+                    <li><a href="#contact" class="navbar-link">Contact</a></li>
+                    <li><a href="#contact" class="btn btn-primary">Get Quote</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1763624578810-5ac518e4fd4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Construction site">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Building Infrastructure.<br>Powering Industries.</h1>
+            <p class="hero-subtitle">Multi-sector expertise delivering reliable solutions across construction, mining, supply chain, and logistics. Your partner for industrial excellence.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">View Services <span>→</span></a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+        <div class="hero-scroll"><div class="hero-scroll-indicator"><div class="hero-scroll-dot"></div></div></div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="section-divider"></div>
+            <p class="section-description">With over two decades of excellence, Afot Enterprise stands as a trusted leader in multi-sector industrial solutions. Our commitment to quality, safety, and innovation has made us the preferred partner for construction, mining, general supplies, and logistics operations across diverse markets.</p>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">25+</div><div class="stat-label">Years of Experience</div></div>
+                <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">500+</div><div class="stat-label">Projects Completed</div></div>
+                <div class="stat-card"><div class="stat-icon">🌍</div><div class="stat-value">15+</div><div class="stat-label">Regions Served</div></div>
+                <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-value">98%</div><div class="stat-label">Client Satisfaction</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="section-divider"></div>
+            <p class="section-description">Comprehensive solutions across multiple sectors, delivering excellence at every stage</p>
+            <div class="services-grid" id="servicesGrid">
+                <div class="service-card" data-service-name="Construction & Supply">
+                    <div class="service-image-container"><img src="https://images.unsplash.com/photo-1709714398528-eb8b8df26732?w=500&auto=format" class="service-image"><div class="service-image-overlay"></div><div class="service-image-content"><div class="service-icon">🏗️</div><h3 class="service-title">Construction & Supply</h3></div></div>
+                    <div class="service-body"><p class="service-description">Comprehensive infrastructure development, premium construction materials, and expert engineering support for projects of any scale.</p><a href="#" class="service-link">Learn More <span>→</span></a></div>
+                </div>
+                <div class="service-card" data-service-name="Mining">
+                    <div class="service-image-container"><img src="https://images.unsplash.com/photo-1751054770504-c69daeec4721?w=800&auto=format" class="service-image"><div class="service-image-overlay"></div><div class="service-image-content"><div class="service-icon">⛰️</div><h3 class="service-title">Mining</h3></div></div>
+                    <div class="service-body"><p class="service-description">Full-spectrum mining support including extraction services, heavy equipment provision, and comprehensive site management solutions.</p><a href="#" class="service-link">Learn More <span>→</span></a></div>
+                </div>
+                <div class="service-card" data-service-name="General Supplies">
+                    <div class="service-image-container"><img src="https://images.unsplash.com/photo-1718248648359-2a3a5fc579c8?w=800&auto=format" class="service-image"><div class="service-image-overlay"></div><div class="service-image-content"><div class="service-icon">📦</div><h3 class="service-title">General Supplies</h3></div></div>
+                    <div class="service-body"><p class="service-description">Industrial materials procurement, comprehensive supply solutions, and streamlined vendor management for operational efficiency.</p><a href="#" class="service-link">Learn More <span>→</span></a></div>
+                </div>
+                <div class="service-card" data-service-name="Logistics">
+                    <div class="service-image-container"><img src="https://plus.unsplash.com/premium_photo-1664299688863-25dde161b2b9?w=800&auto=format" class="service-image"><div class="service-image-overlay"></div><div class="service-image-content"><div class="service-icon">🚚</div><h3 class="service-title">Logistics</h3></div></div>
+                    <div class="service-body"><p class="service-description">End-to-end transportation services, modern fleet management, and integrated supply chain solutions ensuring timely delivery.</p><a href="#" class="service-link">Learn More <span>→</span></a></div>
+                </div>
+                <div class="service-card" data-service-name="Ballast Mining">
+                    <div class="service-image-container"><img src="https://me.smenet.org/wp-content/uploads/sites/3/2023/07/aggregates-390x220.jpg" class="service-image"><div class="service-image-overlay"></div><div class="service-image-content"><div class="service-icon">🪨</div><h3 class="service-title">Ballast Mining</h3></div></div>
+                    <div class="service-body"><p class="service-description">High-quality ballast production for railway and heavy construction projects. Efficient quarry operations, crushing, and on-time bulk supply.</p><a href="#" class="service-link">Learn More <span>→</span></a></div>
+                </div>
+                <div class="service-card" data-service-name="Gold Mining">
+                    <div class="service-image-container"><img src="https://ecpbucket.s3.eu-central-1.amazonaws.com/wp-content/uploads/2024/11/26124447/Ghana-Gold-canva.jpg" class="service-image"><div class="service-image-overlay"></div><div class="service-image-content"><div class="service-icon">🥇</div><h3 class="service-title">Gold Mining</h3></div></div>
+                    <div class="service-body"><p class="service-description">End-to-end gold mining services from exploration to final doré. Expertise in placer and lode mining, advanced gravity separation, and environmentally responsible operations.</p><a href="#" class="service-link">Learn More <span>→</span></a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects"><div class="container"><h2 class="section-title">Featured Projects</h2><div class="section-divider"></div><p class="section-description">Showcasing our commitment to excellence across diverse industrial sectors</p><div class="projects-grid"><div class="project-card"><img src="https://images.unsplash.com/photo-1708117242652-25dc76c4b30c?w=800&auto=format" class="project-image"><div class="project-overlay"></div><div class="project-content"><div class="project-category">Construction</div><h3 class="project-title">Highway Infrastructure Development</h3><p class="project-description">Multi-lane highway construction spanning 150km with advanced road engineering.</p></div></div><div class="project-card"><img src="https://plus.unsplash.com/premium_photo-1682144351190-9034a7c3b3a8?w=800&auto=format" class="project-image"><div class="project-overlay"></div><div class="project-content"><div class="project-category">Mining</div><h3 class="project-title">Open-Pit Mining Operations</h3><p class="project-description">Large-scale quarry operations with state-of-the-art extraction equipment.</p></div></div><div class="project-card"><img src="https://images.unsplash.com/photo-1761479867761-7a8b11f54449?w=800&auto=format" class="project-image"><div class="project-overlay"></div><div class="project-content"><div class="project-category">General Supplies</div><h3 class="project-title">Industrial Steel Distribution</h3><p class="project-description">Nationwide supply chain for premium steel materials.</p></div></div><div class="project-card"><img src="https://images.unsplash.com/photo-1644134913822-1cd030b3d148?w=800&auto=format" class="project-image"><div class="project-overlay"></div><div class="project-content"><div class="project-category">Logistics</div><h3 class="project-title">Container Logistics Network</h3><p class="project-description">Integrated shipping and transportation solution managing 10,000+ containers.</p></div></div></div></div></section>
+
+    <section class="section why-section" id="why-choose-us"><div class="container"><h2 class="section-title" style="color: white;">Why Choose Us</h2><div class="section-divider"></div><p class="section-description" style="color: #d0d0d0;">Partnering with us means choosing excellence, reliability, and innovation</p><div class="features-grid"><div class="feature-card"><div class="feature-icon">🛡️</div><h3 class="feature-title">Safety Standards</h3><p class="feature-description">Uncompromising commitment to safety protocols and industry-leading certification compliance.</p></div><div class="feature-card"><div class="feature-icon">🏆</div><h3 class="feature-title">Industry Expertise</h3><p class="feature-description">Over 25 years of specialized experience across construction, mining, and logistics sectors.</p></div><div class="feature-card"><div class="feature-icon">🔧</div><h3 class="feature-title">Modern Equipment</h3><p class="feature-description">State-of-the-art machinery and technology ensuring optimal performance and reliability.</p></div><div class="feature-card"><div class="feature-icon">⏰</div><h3 class="feature-title">Timely Delivery</h3><p class="feature-description">Proven track record of on-time project completion and efficient supply chain management.</p></div><div class="feature-card"><div class="feature-icon">✓</div><h3 class="feature-title">Reliability</h3><p class="feature-description">Trusted partner delivering consistent quality and building long-term client relationships.</p></div></div></div></section>
+
+    <section class="section" id="clients" style="background: var(--light-gray);"><div class="container"><h2 class="section-title">Trusted by Industry Leaders</h2><div class="section-divider"></div><div class="clients-grid"><div class="client-card"><div class="client-logo">GMC</div><p class="client-name">Global Mining Corp</p></div><div class="client-card"><div class="client-logo">IS</div><p class="client-name">Infrastructure Solutions</p></div><div class="client-card"><div class="client-logo">NC</div><p class="client-name">National Construction</p></div><div class="client-card"><div class="client-logo">EL</div><p class="client-name">Express Logistics</p></div><div class="client-card"><div class="client-logo">ISC</div><p class="client-name">Industrial Supply Co</p></div><div class="client-card"><div class="client-logo">RT</div><p class="client-name">Regional Transport</p></div></div></div></section>
+
+    <section class="section cta-section"><div class="cta-pattern"></div><div class="container"><div class="cta-content"><h2 class="cta-title">Let's Build Something Together</h2><p class="cta-description">Ready to start your next project? Contact us today and discover how our multi-sector expertise can drive your success.</p><a href="#contact" class="btn btn-primary" style="font-size: 1.125rem; padding: 1.25rem 2.5rem;">Get Started Now <span>→</span></a></div></div></section>
+
+    <section class="section" id="contact"><div class="container"><h2 class="section-title">Get In Touch</h2><div class="section-divider"></div><p class="section-description">Have a project in mind? We'd love to hear from you.</p><div class="contact-grid"><div class="contact-info"><h3 class="contact-info-title">Contact Information</h3><div class="contact-item"><div class="contact-icon">📍</div><div class="contact-details"><h4>Location</h4><p>Industrial Park, Main Avenue<br>City, Region 12345</p></div></div><div class="contact-item"><div class="contact-icon">📞</div><div class="contact-details"><h4>Phone</h4><p>+1 (555) 123-4567</p><p>+1 (555) 987-6543</p></div></div><div class="contact-item"><div class="contact-icon">✉️</div><div class="contact-details"><h4>Email</h4><p>info@afotenterprise.com</p><p>sales@afotenterprise.com</p></div></div><div class="map-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><p>Map Location</p></div></div><form class="contact-form" id="contactForm"><div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" required></div><div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" required></textarea></div><button type="submit" class="btn btn-primary" style="width:100%">Send Message</button></form></div></div></section>
+
+    <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-section"><h3>Afot Enterprise</h3><p class="footer-description">Building infrastructure and powering industries across construction, mining, supplies, and logistics sectors.</p><div class="social-links"><a href="#" class="social-link">f</a><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">in</a><a href="#" class="social-link">📷</a></div></div><div class="footer-section"><h4>Our Services</h4><ul class="footer-list"><li><a href="#services">🏗️ Construction & Supply</a></li><li><a href="#services">⛰️ Mining</a></li><li><a href="#services">📦 General Supplies</a></li><li><a href="#services">🚚 Logistics</a></li><li><a href="#services">🪨 Ballast Mining</a></li><li><a href="#services">🥇 Gold Mining</a></li></ul></div><div class="footer-section"><h4>Quick Links</h4><ul class="footer-list"><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#">Careers</a></li><li><a href="#">Safety</a></li><li><a href="#contact">Contact</a></li></ul></div><div class="footer-section"><h4>Contact Us</h4><div class="footer-contact-info"><p class="footer-contact-label">Address:</p><p style="margin-bottom: 1rem;">Industrial Park, Main Avenue<br>City, Region 12345</p><p class="footer-contact-label">Phone:</p><p style="margin-bottom: 1rem;">+1 (555) 123-4567</p><p class="footer-contact-label">Email:</p><p>info@afotenterprise.com</p></div></div></div><div class="footer-bottom"><p class="footer-copyright">© 2026 Afot Enterprise. All rights reserved.</p><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div></div></div></footer>
+
+    <div id="galleryModal" class="gallery-modal"><div class="modal-content"><button class="modal-close" id="modalCloseBtn">&times;</button><button class="modal-prev" id="modalPrevBtn">&#10094;</button><img id="modalImage" class="modal-image"><button class="modal-next" id="modalNextBtn">&#10095;</button><div id="modalCounter" class="modal-counter"></div></div></div>
+
+    <script>
+        (function() {
+            const galleryMap = {
+                "Construction & Supply": [
+                    "https://images.unsplash.com/photo-1709714398528-eb8b8df26732?w=800&auto=format",
+                    "construction.jpg",
+                    "construction1.jpg",
+                    "construction2.jpg",
+                    "construction3.jpg",
+                    "construction4.jpg",
+                    "construction5.jpg",
+                    "constructionroad.jpg"
+                ],
+                "Mining": [
+                    "https://images.unsplash.com/photo-1751054770504-c69daeec4721?w=800&auto=format",
+                    "mining.jpg",
+                    "mining2.jpg",
+                    "mining3.jpg",
+                    "mining4.jpg",
+                    "mining5.jpg",
+                    "mining6.jpg"
+                ],
+                "General Supplies": [
+                    "https://images.unsplash.com/photo-1718248648359-2a3a5fc579c8?w=800&auto=format",
+                    "general_suply1.jpg",
+                    "general-supply2.jpg"
+                ],
+                "Logistics": [
+                    "https://plus.unsplash.com/premium_photo-1664299688863-25dde161b2b9?w=800&auto=format",
+                    "Truck1.jpg",
+                    "truck2.jpg",
+                    "lorry.jpg"
+                ],
+                "Ballast Mining": [
+                    "https://me.smenet.org/wp-content/uploads/sites/3/2023/07/aggregates-390x220.jpg",
+                    "ballast1.jpg",
+                    "ballast2.jpg",
+                    "ballast3.jpg",
+                    "ballast4.jpg"
+                ],
+                "Gold Mining": [
+                    "https://ecpbucket.s3.eu-central-1.amazonaws.com/wp-content/uploads/2024/11/26124447/Ghana-Gold-canva.jpg",
+                    "gold1.jpg"
+                ]
+            };
+
+            const serviceCards = document.querySelectorAll('.service-card');
+            let activeGallery = [], activeIndex = 0;
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCounter = document.getElementById('modalCounter');
+            const closeBtn = document.getElementById('modalCloseBtn');
+            const prevBtn = document.getElementById('modalPrevBtn');
+            const nextBtn = document.getElementById('modalNextBtn');
+
+            function openModal(gallery, idx) {
+                if (!gallery.length) return;
+                activeGallery = gallery;
+                activeIndex = idx;
+                modalImg.src = activeGallery[activeIndex];
+                modalCounter.innerText = `${activeIndex+1} / ${activeGallery.length}`;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+            function updateModal() {
+                modalImg.src = activeGallery[activeIndex];
+                modalCounter.innerText = `${activeIndex+1} / ${activeGallery.length}`;
+            }
+            function nextImage() { activeIndex = (activeIndex + 1) % activeGallery.length; updateModal(); }
+            function prevImage() { activeIndex = (activeIndex - 1 + activeGallery.length) % activeGallery.length; updateModal(); }
+
+            closeBtn.addEventListener('click', () => { modal.style.display = 'none'; document.body.style.overflow = ''; });
+            modal.addEventListener('click', (e) => { if (e.target === modal) { modal.style.display = 'none'; document.body.style.overflow = ''; } });
+            prevBtn.addEventListener('click', prevImage);
+            nextBtn.addEventListener('click', nextImage);
+            document.addEventListener('keydown', (e) => {
+                if (modal.style.display === 'flex') {
+                    if (e.key === 'ArrowLeft') prevImage();
+                    else if (e.key === 'ArrowRight') nextImage();
+                    else if (e.key === 'Escape') { modal.style.display = 'none'; document.body.style.overflow = ''; }
+                }
+            });
+
+            serviceCards.forEach(card => {
+                const titleElem = card.querySelector('.service-title');
+                if (!titleElem) return;
+                const serviceName = titleElem.innerText.trim();
+                const gallery = galleryMap[serviceName];
+                if (!gallery || gallery.length < 2) return;
+
+                const thumbContainer = document.createElement('div');
+                thumbContainer.className = 'service-thumbnails';
+                gallery.forEach((imgUrl, idx) => {
+                    const thumb = document.createElement('img');
+                    thumb.src = imgUrl;
+                    thumb.classList.add('thumb-img');
+                    thumb.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openModal(gallery, idx);
+                    });
+                    thumbContainer.appendChild(thumb);
+                });
+                const serviceBody = card.querySelector('.service-body');
+                if (serviceBody) card.insertBefore(thumbContainer, serviceBody);
+                else card.appendChild(thumbContainer);
+
+                const imgContainer = card.querySelector('.service-image-container');
+                if (imgContainer) {
+                    imgContainer.style.cursor = 'pointer';
+                    imgContainer.addEventListener('click', (e) => {
+                        if (e.target.closest('.thumb-img')) return;
+                        openModal(gallery, 0);
+                    });
+                }
+            });
+        })();
+
+        // navigation and interactions
+        window.addEventListener('scroll', function() { const navbar = document.getElementById('navbar'); if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function (e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+        document.getElementById('contactForm').addEventListener('submit', function(e) { e.preventDefault(); alert('Thank you for your message! We will get back to you soon.'); this.reset(); });
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() { const menu = document.getElementById('navMenu'); if (menu.style.display === 'flex') menu.style.display = 'none'; else { menu.style.display = 'flex'; menu.style.flexDirection = 'column'; menu.style.position = 'absolute'; menu.style.top = '100%'; menu.style.left = '0'; menu.style.right = '0'; menu.style.background = 'var(--primary-blue)'; menu.style.padding = '1rem'; menu.style.gap = '0.5rem'; } });
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('fade-in'); observer.unobserve(entry.target); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.stat-card, .service-card, .project-card, .feature-card, .client-card').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
